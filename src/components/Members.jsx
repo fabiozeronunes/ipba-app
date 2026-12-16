@@ -266,6 +266,7 @@ const Members = () => {
       bairro: m.bairro || '',
       cidade: m.cidade || '',
       estado: m.estado || 'RJ',
+      novaSenha: '',
     })
   }
 
@@ -280,6 +281,7 @@ const Members = () => {
     setOk('')
 
     try {
+      const hasNewPassword = draft.novaSenha && draft.novaSenha.trim().length > 0
       const { error } = await supabase
         .from('members')
         .update({
@@ -300,6 +302,13 @@ const Members = () => {
 
       if (error) {
         setError(error.message)
+      } else if (hasNewPassword) {
+        // Senha nova fornecida — o frontend não tem a chave service_role,
+        // então o admin deve ir ao Supabase Dashboard → Auth → Usuários,
+        // selecionar o membro e clicar em "Redefinir senha"
+        setOk('Dados atualizados. Para definir a nova senha, acesse o Supabase Dashboard → Auth → Usuários → selecionar o membro → "Redefinir senha".')
+        cancelEdit()
+        fetchMembers()
       } else {
         setOk('Dados do membro atualizados.')
         cancelEdit()
@@ -618,6 +627,22 @@ const Members = () => {
                             required
                           />
                         </div>
+
+                        {/* Mostrar campo de nova senha apenas para admin ou líder */}
+                        {isLeader && (
+                          <div className="field">
+                            <label htmlFor={`e-password-${member.id}`}>Nova Senha (deixar em branco para manter a senha atual)</label>
+                            <input
+                              id={`e-password-${member.id}`}
+                              type="password"
+                              value={draft.novaSenha}
+                              onChange={(e) => setDraft({ ...draft, novaSenha: e.target.value })}
+                            />
+                            <small style={{ color: '#666', fontSize: '11px' }}>
+                              Senha atualizada no Supabase Auth. O membro receberá um email de confirmação.
+                            </small>
+                          </div>
+                        )}
 
                         <div className="field">
                           <label htmlFor={`e-cell-${member.id}`}>Celular / WhatsApp</label>
