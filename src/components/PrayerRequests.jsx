@@ -47,14 +47,14 @@ const PrayerRequests = ({ adminView = false }) => {
   /* Gestão de pedidos: somente admin na área admin */
   const canManage = adminView && isAdmin
 
+  const [requests, setRequests] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [myMemberId, setMyMemberId] = useState(null) /* cadastro em members do logado */
+
   /* Cada usuário vê os próprios pedidos; na área admin o admin vê todos */
   const visibleRequests = adminView
     ? requests
     : requests.filter((r) => r.member_id === myMemberId)
-
-  const [requests, setRequests] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [myMemberId, setMyMemberId] = useState(null) /* cadastro em members do logado */
   const [newRequest, setNewRequest] = useState({
     title: '',
     author_name: '',
@@ -67,6 +67,20 @@ const PrayerRequests = ({ adminView = false }) => {
   const [draft, setDraft] = useState(null)
 
   useEffect(() => {
+    const locationState = location.state || {}
+    const { editing, request } = locationState
+
+    // Se veio do modo edição, popula o formulário
+    if (editing && request) {
+      setEditId(request.id)
+      setDraft({
+        title: request.title || '',
+        author_name: request.author_name || '',
+        description: request.description || '',
+        visibility: request.visibility || 'publico',
+      })
+    }
+
     fetchRequests()
     const loadMe = async () => {
       try {
@@ -80,7 +94,7 @@ const PrayerRequests = ({ adminView = false }) => {
       }
     }
     loadMe()
-  }, [])
+  }, [location])  // <-- mudou de [] para [location] para reagir quando a URL muda (ao clicar em editar)
 
   const fetchRequests = async () => {
     try {
