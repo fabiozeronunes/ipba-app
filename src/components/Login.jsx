@@ -169,42 +169,6 @@ const Login = () => {
           <Link className="login-link" to="/register">Cadastre-se</Link>
           <p className="login-copy">© {new Date().getFullYear()} Igreja Presbiteriana</p>
         </div>
-
-        {/* ===== LOGIN GOOGLE ===== */}
-        <div className="login-google" style={{ marginTop: 16, textAlign: 'center' }}>
-          <button
-            type="button"
-            className="login-google-btn"
-            aria-label="Login com Google"
-            onClick={async () => {
-              try {
-                const { error } = await supabase.auth.signInWithOAuth({
-                  provider: 'google',
-                  options: {
-                    queryParams: {
-                      // O role será 'membro' por padrão para novos usuários via Google
-                      // Se já tem conta ligada, o supabase conecta ao existente
-                    },
-                    scoper: 'openid email profile',
-                  },
-                })
-                if (error) {
-                  const msg = error.message || ''
-                  if (msg.includes('rate limit')) {
-                    setError('Muitas tentativas. Aguarde alguns minutos.')
-                  } else {
-                    setError('Erro no login com Google: ' + msg)
-                  }
-                }
-              } catch (err) {
-                console.error('Google login error:', err)
-                setError('Erro ao tentar login com Google. Tente novamente.')
-              }
-            }}
-            disabled={isLoading}
-          >
-            {isLoading && <span className="login-btn-spin" aria-hidden="true" />}</button>
-        </div>
       </main>
     </div>
   )
