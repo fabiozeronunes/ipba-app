@@ -1,0 +1,219 @@
+/* ==============================================================
+   Church App - Compact & Professional Design System
+   ============================================================== */
+
+/* ==============================================================
+   VARIAVEIS DE BACKGROUND - PERSONALIZÁVEL
+   ============================================================== */
+:root {
+  /* ===== CORES (mantidas - identidade visual) ===== */
+  --church-primary: #1b5e20;
+  --church-primary-dark: #142000;
+  --church-primary-light: #388e3c;
+  --church-primary-lightest: #c8e6c9;
+  
+  /* Cor solicitada pelo usuário para a login box */
+  --login-box-color: #1156A0;
+  
+  --church-accent: #f57f17;
+  --church-accent-hover: #e65b00;
+  --church-secondary: #0d47a1;
+  --church-secondary-light: #e3f2fd;
+  
+  --church-neutral: #2d2d2d;
+  --church-neutral-light: #5f5f5f;
+  --church-neutral-lightest: #e0e0e0;
+  --church-neutral-white: #f5f5f5;
+  
+  --church-success: #38a169;
+  --church-error: #e53935;
+  
+  /* ===== BACKGROUNDS - NOVAS VARIÁVEIS ===== */
+  --bg-body: #ffffff;      /* Fundo do body/página principal */
+  --bg-card: #ffffff;      /* Fundo de cards e containers */
+  --bg-section: #f5f5f5;   /* Fundo de sections */
+  --bg-primary: #1b5e20;   /* Fundo de áreas principais (header, navegação) */
+  --bg-accent: #f57f17;    /* Fundo de acentos */
+  
+  /* ===== FONTES - REDUZIDAS ===== */
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-family-heading: 'Georgia', serif;
+  
+  --font-size-xxxs: 10px;
+  --font-size-xxs: 11px;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+  --font-size-lg: 15px;
+  --font-size-xl: 18px;
+  --font-size-xxl: 22px;
+  --font-size-xxxl: 28px;
+  --font-size-display: 36px;
+  
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+  
+  /* ===== ESPAÇAMENTOS ===== */
+  --spacing-0: 0;
+  --spacing-1: 2px;
+  --spacing-2: 4px;
+  --spacing-3: 6px;
+  --spacing-4: 8px;
+  --spacing-5: 10px;
+  --spacing-6: 12px;
+  --spacing-7: 14px;
+  --spacing-8: 16px;
+  --spacing-10: 20px;
+  --spacing-12: 24px;
+  
+  /* ===== BORDAES ===== */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+  
+  /* ===== SOMBRIAS ===== */
+  --shadow-sm: 0 1px 1px rgba(0,0,0,0.05);
+  --shadow-md: 0 2px 3px rgba(0,0,0,0.1);
+  --shadow-lg: 0 4px 6px rgba(0,0,0,0.1);
+  
+  --transition-fast: 0.1s;
+  --transition-normal: 0.15s;
+}
+
+/* ==============================================================
+   RESET
+   ============================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; height: 100%; }
+
+/* Fundo do body - ALTERE AQUI PARA MUDAR TODA A COR DE FUNDO */
+body {
+  font: var(--font-size-md) var(--font-family);
+  background: var(--bg-body);
+  color: #333;
+  line-height: 1.4;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--church-accent); }
+
+ul, ol { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* ==============================================================
+   BOTÕES
+   ============================================================== */
+.btn {
+  display: inline-block;
+  padding: var(--spacing-2) var(--spacing-3);
+  background: #1156A0;
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  min-height: 44px;
+  transition: var(--transition-normal);
+}
+
+.btn:hover { background: #0e4a8f; }
+.btn-secondary { background: var(--church-secondary); }
+.btn-secondary:hover { background: #0b3587; }
+.btn-accent { background: var(--church-accent); color: #1a1a1a; }
+.btn-accent:hover { background: #e65b00; }
+.btn-ghost { background: transparent; border: 2px solid var(--church-primary); color: var(--church-primary); }
+.btn-ghost:hover { background: rgba(27,94,32,0.1); }
+.btn-small { padding: var(--spacing-1) var(--spacing-2); font-size: var(--font-size-xs); min-height: 28px; }
+
+/* ==============================================================
+   INPUTS
+   ============================================================== */
+.input {
+  width: 100%;
+  padding: var(--spacing-2) var(--spacing-3);
+  font-size: var(--font-size-sm);
+  color: #333;
+  background: var(--bg-card);
+  border: 1px solid #ddd;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-4);
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+.input:hover { border-color: #c0c0c0; }
+.Input:focus { outline: none; border-color: var(--church-primary); box-shadow: 0 0 0 4px rgba(27,94,32,0.1); }
+.Input::placeholder { color: #a0a0a0; }
+
+/* ==============================================================
+   CARDS
+   ============================================================== */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-4);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--spacing-6);
+  border: 1px solid #f5f5f5;
+}
+
+.card:hover { box-shadow: var(--shadow-md); border-color: var(--church-primary); }
+
+/* ==============================================================
+   LAYOUT HELPERS
+   ============================================================== */
+
+.container { width: 100%; max-width: 100%; padding: var(--spacing-4); margin: 0 auto; }
+.section { padding: var(--spacing-6) 0; background: var(--bg-section); }
+
+/* Grid simples */
+.grid { display: grid; gap: var(--spacing-4); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* Espaçamentos */
+.mb-0 { margin-bottom: 0; }
+.mb-xs { margin-bottom: var(--spacing-1); }
+.mb-sm { margin-bottom: var(--spacing-2); }
+.mb-md { margin-bottom: var(--spacing-3); }
+.mb-lg { margin-bottom: var(--spacing-4); }
+.mb-xl { margin-bottom: var(--spacing-5); }
+
+.mt-0 { margin-top: 0; }
+.mt-xs { margin-top: var(--spacing-1); }
+.mt-sm { margin-top: var(--spacing-2); }
+.mt-md { margin-top: var(--spacing-3); }
+.mt-lg { margin-top: var(--spacing-4); }
+
+/* ==============================================================
+   RESPONSIVIDADE
+   ============================================================== */
+
+@media (max-width: 768px) {
+  .container { padding: var(--spacing-2); }
+  .section { padding: var(--spacing-4) 0; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .btn { padding: var(--spacing-1) var(--spacing-2); font-size: var(--font-size-xs); }
+  .input { padding: var(--spacing-1) var(--spacing-2); font-size: var(--font-size-xs); }
+}
+
+/* ==============================================================
+   ANIMAÇÕES
+   ============================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

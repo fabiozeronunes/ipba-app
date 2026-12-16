@@ -1,0 +1,382 @@
+/* ==============================================================
+   CHURCH HOME SCREEN - PROFESSIONAL DESIGN
+   ============================================================== */
+
+.church-home-screen {
+  min-height: 100vh;
+  background: var(--church-neutral-white);
+  font-family: var(--font-family-accent);
+}
+
+/* === HEADER === */
+
+.home-header {
+  background: white;
+  border-bottom: 1px solid var(--church-neutral-lightest);
+  padding: var(--spacing-3) 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.header-user svg {
+  color: var(--church-primary);
+  flex-shrink: 0;
+}
+
+.header-user strong {
+  color: var(--church-primary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+}
+
+.header-user .role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-1) var(--spacing-2);
+  background: var(--church-primary);
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-left: var(--spacing-2);
+}
+
+.header-actions .btn-ghost {
+  padding: var(--spacing-1) var(--spacing-2);
+  font-size: var(--font-size-sm);
+}
+
+/* === QUICK STATS === */
+
+.quick-stats {
+  padding: var(--spacing-4) 0 var(--spacing-5);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-3);
+}
+
+@media (max-width: 568px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2);
+  }
+}
+
+/* === TAB NAVIGATION === */
+
+.home-tabs {
+  background: var(--church-neutral-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: var(--spacing-4) 0 var(--spacing-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.tabs-scroller {
+  display: flex;
+  gap: 0;
+  padding: 0 var(--spacing-2);
+}
+
+.tab-nav {
+  flex: 1;
+  padding: var(--spacing-3) var(--spacing-2);
+  border-radius: 0;
+  border: none;
+  color: var(--church-neutral-light);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-family: var(--font-family-accent);
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  transition: var(--transition-normal);
+  flex: 1;
+}
+
+.tab-nav.active {
+  color: var(--church-primary);
+  background: var(--church-primary-lightest);
+  border-radius: 0;
+}
+
+.tab-nav.active::after {
+  border-bottom-color: var(--church-primary);
+  bottom: auto;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--church-primary);
+  content: '';
+  position: absolute;
+}
+
+.tab-nav:focus-visible {
+  outline: 2px solid var(--church-primary);
+  outline-offset: 2px;
+}
+
+.tab-nav:hover:not(.active) {
+  color: var(--church-accent);
+  background: var(--church-neutral-lightest);
+}
+
+/* ==========================================================
+   STAT CARD REFINED
+   ========================================================== */
+
+.stat-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-4);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  border: 1px solid #f5f5f5;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--church-primary), var(--church-accent));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.stat-card:focus-visible {
+  outline: 2px solid var(--church-primary);
+  outline-offset: 2px;
+}
+
+.stat-card:hover {
+  border-color: var(--church-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-card:active {
+  transform: translateY(1px);
+}
+
+.stat-card .stat-front,
+.stat-card .stat-back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-2) 0;
+  transition: var(--transition-normal);
+}
+
+.stat-card .stat-number {
+  font-family: var(--font-family);
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-bold);
+  color: var(--church-primary);
+  margin-bottom: var(--spacing-1);
+  line-height: 1.2;
+}
+
+.stat-card .stat-label {
+  color: var(--church-neutral-light);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: var(--spacing-1);
+}
+
+.stat-card .stat-back {
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(27, 94, 32, 0.05);
+}
+
+.stat-card:hover .stat-front {
+  opacity: 0.8;
+}
+
+.stat-card:hover .stat-back {
+  opacity: 1;
+}
+
+.stat-card:focus-visible .stat-front {
+  opacity: 1;
+}
+
+.stat-card:focus-visible .stat-back {
+  opacity: 1;
+}
+
+.stat-card.is-active {
+  border: 2px solid var(--church-primary);
+  background: rgba(27, 94, 32, 0.03);
+}
+
+.stat-card.is-active .stat-number {
+  color: var(--church-primary);
+}
+
+.stat-icon span {
+  font-size: var(--font-size-xxl);
+  display: block;
+  margin-bottom: var(--spacing-1);
+}
+
+.stat-count {
+  color: var(--church-neutral-light);
+  font-size: var(--font-size-sm);
+  margin-top: var(--spacing-1);
+}
+
+/* ==========================================================
+   CONTENT AREA
+   ========================================================== */
+
+.home-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-3);
+  width: 100%;
+}
+
+/* ==========================================================
+   BLANK STATE
+   ========================================================== */
+
+.church-blank-state {
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--church-neutral-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-6) var(--spacing-3);
+}
+
+.blank-content {
+  max-width: 320px;
+}
+
+.blank-content svg {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--spacing-3);
+  color: var(--church-neutral-light);
+  stroke: var(--church-neutral-light);
+}
+
+.blank-content h2 {
+  color: var(--church-primary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-black);
+  margin: var(--spacing-3) 0 0;
+  line-height: 1.2;
+}
+
+.blank-content p {
+  color: var(--church-neutral-light);
+  font-size: var(--font-size-sm);
+  margin: var(--spacing-2) 0 0;
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 768px) {
+  .home-header {
+    padding: var(--spacing-2) 0;
+  }
+
+  .header-container {
+    flex-direction: column;
+    gap: var(--spacing-3);
+    align-items: flex-start;
+  }
+
+  .header-user .role-badge {
+    margin-left: 0;
+    margin-top: var(--spacing-2);
+  }
+
+  .home-tabs {
+    margin: var(--spacing-3) 0 var(--spacing-4);
+  }
+
+  .quick-stats {
+    padding: var(--spacing-3) 0 var(--spacing-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .home-header {
+    padding: var(--spacing-1) 0;
+  }
+
+  .stats-grid {
+    gap: var(--spacing-1);
+  }
+
+  .stat-card {
+    padding: var(--spacing-3);
+  }
+
+  .stat-number {
+    font-size: var(--font-size-xl);
+  }
+
+  .home-tabs .tabs-scroller {
+    padding: 0 var(--spacing-1);
+  }
+
+  .tab-nav {
+    padding: var(--spacing-2) var(--spacing-1);
+    font-size: var(--font-size-xxs);
+  }
+}

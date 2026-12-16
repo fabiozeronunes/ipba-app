@@ -1,0 +1,218 @@
+/* ==============================================================
+   REGISTER SCREEN - Matching Login Design
+   ============================================================== */
+
+.register-screen {
+  min-height: 100vh;
+  background: #1156A0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.register-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 28px;
+  max-width: 340px;
+  width: 100%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.register-logo {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.register-logo svg {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 8px;
+  color: #1b5e20;
+  stroke: #1b5e20;
+}
+
+.register-logo h1 {
+  color: #1b5e20;
+  font-family: 'Georgia', serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  letter-spacing: -0.03em;
+}
+
+.register-logo p {
+  color: #666;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Form */
+.input-group {
+  margin-bottom: 14px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 11px;
+  color: #555;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #333;
+  background: #fff;
+  transition: border-color 0.2s;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.input-group input:hover,
+.input-group select:hover {
+  border-color: #c0c0c0;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+  border-color: #1b5e20;
+  box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.1);
+}
+
+.input-group input::placeholder {
+  color: #a0a0a0;
+}
+
+.input-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='4'%20height='4'%20viewBox='0%200%2024%2024'%20fill='%23333'%3E%3Cpath%20d='M7.41%208.59L12%2013.17l4.59-4.58L18%2010l-6%206-6-6%201.41-1.41z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 28px;
+  cursor: pointer;
+}
+
+/* Button */
+.btn-register {
+  width: 100%;
+  padding: 10px 16px;
+  background: #1156A0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  min-height: 44px;
+  margin-top: 8px;
+}
+
+.btn-register:hover:not(:disabled) {
+  background: #0e4a8f;
+  transform: translateY(-1px);
+}
+
+.btn-register:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-register:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Messages */
+.error-banner {
+  background: #ffebee;
+  color: #c53030;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #f2dcdb;
+}
+
+.success-banner {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #c8e6c9;
+}
+
+/* Footer Links */
+.register-links {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  text-align: center;
+  font-size: 12px;
+}
+
+.register-links span {
+  color: #666;
+}
+
+.register-links a {
+  color: #f57f17;
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+.register-links a:hover {
+  text-decoration: underline;
+}
+
+/* ==============================================================
+   RESPONSIVIDADE
+   ============================================================== */
+
+@media (max-width: 480px) {
+  .register-screen {
+    padding: 16px;
+  }
+
+  .register-card {
+    padding: 24px 20px;
+    border-radius: 8px;
+  }
+
+  .register-logo h1 {
+    font-size: 18px;
+  }
+
+  .input-group input,
+  .input-group select {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .btn-register {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
