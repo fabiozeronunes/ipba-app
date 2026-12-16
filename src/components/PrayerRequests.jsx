@@ -83,14 +83,20 @@ const PrayerRequests = ({ adminView = false }) => {
   }, [])
 
   const fetchRequests = async () => {
-    const { data, error } = await supabase
-      .from('prayer_requests')
-      .select('*')
-      .order('created_at', { ascending: false })
+    try {
+      const { data, error } = await supabase
+        .from('prayer_requests')
+        .select('*')
+        .order('created_at', { ascending: false })
 
-    setLoading(false)
-    if (error) setError(friendly(error))
-    else setRequests(data || [])
+      setLoading(false)
+      if (error) setError(friendly(error))
+      else setRequests(data || [])
+    } catch (err) {
+      console.error('Erro crítico ao carregar pedidos de oração:', err)
+      setError('Erro ao carregar pedidos. Tente recarregar a página.')
+      setLoading(false)
+    }
   }
 
   const fetchRequestsAdmin = async () => {
