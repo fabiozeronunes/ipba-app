@@ -39,6 +39,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/auth/callback" element={<></>} />
         <Route element={<AppLayout />}>
           <Route path="/home" element={<Home />} />
          
