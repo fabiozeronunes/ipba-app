@@ -127,7 +127,8 @@ revoke execute on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
 
 -- 8) Acessos por cadastro (tela Membros) -----------------------
-alter table members add column if not exists permissions jsonb;
+-- Celphone será do tipo text para aceitar formatos como (99) 99999-9999
+alter table members drop column if exists cellphone;
 alter table members add column if not exists cellphone text;
 
 -- 9) Informativos (Home) ---------------------------------------
