@@ -170,7 +170,9 @@ const PrayerRequests = ({ adminView = false }) => {
       description: req.description || '',
       visibility: req.visibility || 'publico',
     })
-    navigate('/prayer', { state: { editing: true, request: req } })
+    // Admin navega para /admin/prayer para o formulário de edição aparecer
+    const path = isAdmin ? '/admin/prayer' : '/prayer'
+    navigate(path, { state: { editing: true, request: req } })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
