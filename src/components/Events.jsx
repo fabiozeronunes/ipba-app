@@ -52,6 +52,8 @@ const Events = ({ adminView = false }) => {
   const [draft, setDraft] = useState(emptyDraft)
   const [cepStatus, setCepStatus] = useState('') /* '', loading, ok, notfound, error */
   const [brokenBanners, setBrokenBanners] = useState({}) /* id -> true quando URL falha */
+  const [uploadInProgress, setUploadInProgress] = useState(false)
+  const [uploadProgress, setUploadProgress] = useState(0)
 
   /* Gestão de eventos: somente admin na área admin */
   const canManage = adminView && role === 'admin'
@@ -186,6 +188,63 @@ const Events = ({ adminView = false }) => {
       setOk('Evento excluído.')
       if (editId === ev.id) resetForm()
       fetchEvents()
+    }
+  }
+
+  /* Upload de banner para o Supabase Storage via Edge Function */
+  const uploadBanner = async () => {
+    setUploadInProgress(true)
+
+    try {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) return setUploadInProgress(false)
+
+      // Abrir seletor de arquivo
+      const fileInput = document.createElement('input')
+      fileInput.type = 'file'
+      fileInput.accept = 'image/*'
+      fileInput.click()
+
+      fileInput.onchange = async (e) => {
+        const file = e.target.files?.[0]
+        if (!file) return setUploadInProgress(false)
+
+        setUploadProgress(0)
+        const formData = new FormData()
+        formData.append('file', file)
+
+        // Edge Function URL
+        const fnUrl = `${supabaseUrl}/functions/v1/upload-image`
+
+        // Fetch direto para a Edge Function
+        const res = await fetch(fnUrl, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'apikey': supabaseAnonKey,
+            'Authorization': `Bearer ${supabaseAnonKey}`
+          }
+        })
+
+        const result = await res.json()
+
+        if (res.ok && result?.url) {
+          setDraft((d) => ({
+            ...d,
+            banner_url: result.url,
+          }))
+          setUploadProgress(100)
+          setTimeout(() => setUploadInProgress(false), 500)
+        } else {
+          console.error('Upload error:', result)
+          setError('Erro no upload da imagem. Verifique os logs.')
+          setUploadInProgress(false)
+        }
+      }
+    } catch (err) {
+      console.error('Erro no upload de banner:', err)
+      setError('Erro ao fazer upload da imagem.')
+      setUploadInProgress(false)
     }
   }
 
@@ -433,6 +492,15 @@ const Events = ({ adminView = false }) => {
                 onChange={(e) => setDraft({ ...draft, banner_url: e.target.value })}
               />
               <small className="field-hint">Imagem 16:9 aparece no topo do card, igual vídeo da Home.</small>
+              <button
+                type="button"
+                id="upload-banner-btn"
+                className="btn btn-ghost btn-small"
+                style={{ marginLeft: 8, padding: '6px 12px' }}
+                onClick={uploadBanner}
+              >
+                Upload
+              </button>
             </div>
 
             {draft.banner_url && (

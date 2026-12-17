@@ -383,26 +383,82 @@ const Home = () => {
             </div>
           ) : (
             <div className="list">
-              {events.map((ev) => (
-                <article className="item" key={ev.id}>
-                  <div className="item-head">
-                    <h4 className="item-title">{ev.title}</h4>
-                    <span className="badge badge-green">Próximo</span>
-                  </div>
-                  <div className="item-meta">
-                    <span>
-                      {new Date(ev.event_date).toLocaleString('pt-BR', {
-                        day: '2-digit',
-                        month: '2-digit',
-                        year: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
-                    </span>
-                    {ev.location && <span>Local: {ev.location}</span>}
-                  </div>
-                </article>
-              ))}
+              {events.map((ev) => {
+                // Extrai ID do YouTube se houver vídeo
+                const ytId = (url) => {
+                  const m = String(url).match(
+                    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/
+                  )
+                  return m ? m[1] : null
+                }
+                const hasVideo = ytId(ev.video_url)
+                // Usa banner_url se disponível, senão YouTube, senão ícone padrão
+                const hasBanner = ev.banner_url && ev.banner_url.trim().length > 0
+
+                return (
+                  <article className="item" key={ev.id}>
+                    <div className="item-head" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 0', borderBottom: '1px solid #ececec' }}>
+                      <div style={{ width: 32, height: 32, borderRadius: 6, background: '#0e2f57', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 12 }}>
+                        {hasBanner ? (
+                          <img
+                            src={ev.banner_url}
+                            alt={ev.title}
+                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                          />
+                        ) : hasVideo ? (
+                          <img
+                            src={`https://img.youtube.com/vi/${ytId(ev.video_url)}/hqdefault.jpg`}
+                            alt={ev.title}
+                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                          />
+                        ) : (
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                            <path d="M1 1l22 22" />
+                            <path d="M9.9 9.9a3 3 0 1 0 4.2 4.2" />
+                          </svg>
+                        )}
+                      </div>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <h4 className="item-title" style={{ margin: 0, fontSize: 13, color: '#173541' }}>
+                          {ev.title}
+                        </h4>
+                        <div style={{ fontSize: 10, color: '#555' }}>
+                          {ev.date && (
+                            <span>
+                              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="16" y1="2" x2="16" y2="10" />
+                                <line x1="16" y1="14" x2="16" y2="22" />
+                              </svg>
+                              {new Date(ev.event_date).toLocaleDateString('pt-BR', {
+                                day: '2-digit',
+                                month: '2-digit',
+                                year: 'numeric',
+                              })}
+                            </span>
+                          )}
+                          {ev.location && <span style={{ marginLeft: 6 }}>• {ev.location}</span>}
+                        </div>
+                      </div>
+                      <span className="badge badge-green">Próximo</span>
+                    </div>
+                    <div className="item-meta">
+                      <span>
+                        {new Date(ev.event_date).toLocaleString('pt-BR', {
+                          day: '2-digit',
+                          month: '2-digit',
+                          year: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </span>
+                      {ev.location && <span>Local: {ev.location}</span>}
+                    </div>
+                  </article>
+                )
+              })}
             </div>
           )}
         </section>
